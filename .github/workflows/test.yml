@@ -12,7 +12,7 @@ jobs:
     - run: node --import=@litejs/cli/test.js test/load.mjs
     - run: npx lj lint
     - run: npx lj ui-test test/worker.html
-    - run: npx tsc -p test/tsconfig.json --noEmit
+    - run: npx -p typescript tsc -p test/tsconfig.json --noEmit
     - uses: coverallsapp/github-action@v2
       name: Upload to coveralls.io
       with:

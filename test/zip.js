@@ -62,6 +62,18 @@ describe("zip", function() {
 		}, assert.end)
 	})
 
+	test("create as strict module code without node globals", typeof globalThis !== "undefined" && function(assert) {
+		var vm = require("vm")
+		, ctx = {}
+		, files = ["a.txt", "õ.txt"].map(dummyFile)
+		vm.runInNewContext("(function(){\"use strict\";" + require("fs").readFileSync(require.resolve("../zip.js"), "utf8") + "\n})()", ctx)
+		assert.equal(
+			Buffer.from(ctx.createZip(files, { deflate: zlib.deflateRawSync })).toString("hex"),
+			Buffer.from(createZip(files, { deflate: zlib.deflateRawSync })).toString("hex")
+		)
+		assert.end()
+	})
+
 	function dummyFile(name, i) {
 		return { name: name, content: "File: " + name + "\nContent: äõöüSome stuff".repeat(i+1), time: 1514900750001 }
 	}

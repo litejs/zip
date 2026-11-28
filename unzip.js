@@ -119,6 +119,7 @@
 		return list
 	}
 
-// this is `exports` in module and `window` in browser
-})(this, Uint8Array) // jshint ignore:line
+// this is `exports` in module and `window` in browser, globalThis for service-worker in module mode
+/* c8 ignore next */
+})(this || globalThis, Uint8Array) // jshint ignore:line
 
