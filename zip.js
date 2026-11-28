@@ -49,7 +49,7 @@
 			if (!k) {
 				k = files.length
 				name = toUtf8(opts && opts.comment)
-				push(toUint(cd + "PK\5\6" + le32(0) + le32((k<<16) + k) + le32(cd.length) + le32(offset) + le16(name.length) + name))
+				push(toUint(cd + "PK\x05\x06" + le32(0) + le32((k<<16) + k) + le32(cd.length) + le32(offset) + le16(name.length) + name))
 				file = new Uint8Array(outLen)
 				for (i = 0, offset = 0; (j = out[i++]); offset += j.length) file.set(j, offset)
 				return resolve(file)
@@ -67,11 +67,11 @@
 				crc = (crc >>> 8) ^ crcTable[(crc ^ file[j++]) & 0xff]
 			}
 			compress(file, fileLen, (compressed, method) => {
-				method = file === compressed ? "\0\0" : "\10\0"
+				method = file === compressed ? "\0\0" : "\x08\0"
 				method = le32(20 | 1<<27) + method + le32(dosDate(new Date(k.time || k.time === 0 ? k.time : now))) + le32(-1^crc >>> 0) + le32(compressed.length) + le32(fileLen) + le32(nameLen)
-				push(toUint("PK\3\4" + method + name))
+				push(toUint("PK\x03\x04" + method + name))
 				push(compressed)
-				cd += "PK\1\2\24\3" + method + "\0\0" + le32(0) + le32(0x81a40020) + le32(offset) + name
+				cd += "PK\x01\x02\x14\x03" + method + "\0\0" + le32(0) + le32(0x81a40020) + le32(offset) + name
 				offset += 30 + compressed.length + nameLen
 				add(resolve)
 			})
