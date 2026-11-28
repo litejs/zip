@@ -15,7 +15,6 @@
 		, cd = ""
 		, out = []
 		, outLen = 0
-		, CompressionStream = (exports.self || global).CompressionStream
 		, now = Date.now()
 		, push = arr => {
 			out.push(arr)
@@ -37,7 +36,7 @@
 			if (opts && opts.deflate) {
 				var compressed = opts.deflate(uint)
 				cb(len > compressed.length ? compressed : uint)
-			} else if (CompressionStream) {
+			} else if (typeof CompressionStream == "function") {
 				new Response(
 					new Blob([uint]).stream().pipeThrough(new CompressionStream("deflate"))
 				).arrayBuffer().then(arr => {
